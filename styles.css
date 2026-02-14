@@ -1,0 +1,179 @@
+/* styles.css
+   RTL layout for Arabic content. Responsive grid and modal styles.
+   Colors inspired by Ramadan: deep green, gold accents.
+*/
+
+:root{
+  --bg:#f7f6f2;
+  --card:#ffffff;
+  --accent:#d4af37; /* gold */
+  --primary:#0b3d2e; /* deep green */
+  --muted:#6b6b6b;
+  --glass: rgba(255,255,255,0.85);
+  --shadow: 0 6px 18px rgba(11,61,46,0.08);
+  --radius:12px;
+  --max-width:1200px;
+  --gap:1rem;
+  font-family: "Segoe UI", Tahoma, "Noto Naskh Arabic", system-ui, -apple-system, "Helvetica Neue", Arial;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  background:
+    radial-gradient(circle at 10% 10%, rgba(212,175,55,0.06), transparent 10%),
+    linear-gradient(180deg, #fbfbfb 0%, var(--bg) 100%);
+  color:var(--primary);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.45;
+}
+
+/* Header */
+.site-header{
+  background: linear-gradient(90deg, rgba(11,61,46,0.95), rgba(11,61,46,0.85));
+  color:#fff;
+  padding:1rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  position:sticky;
+  top:0;
+  z-index:40;
+}
+.header-inner{
+  max-width:var(--max-width);
+  margin:0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:1rem;
+}
+.logo{display:flex;align-items:center;gap:.75rem}
+.logo h1{font-size:1.25rem;margin:0}
+.crescent{font-size:1.6rem; background:rgba(255,255,255,0.08); padding:.4rem; border-radius:8px}
+
+/* Controls */
+.controls{display:flex;align-items:center;gap:.75rem}
+#searchInput{
+  padding:.6rem .8rem;
+  border-radius:10px;
+  border: none;
+  min-width:220px;
+  outline:none;
+  font-size:1rem;
+}
+.categories{
+  display:flex;
+  gap:.5rem;
+  flex-wrap:wrap;
+}
+.cat-btn{
+  background:transparent;
+  color:var(--glass);
+  border:1px solid rgba(255,255,255,0.12);
+  padding:.4rem .6rem;
+  border-radius:999px;
+  cursor:pointer;
+  color:#fff;
+  font-size:.9rem;
+}
+.cat-btn.active{
+  background:var(--accent);
+  color:var(--primary);
+  border-color:transparent;
+}
+
+/* Grid */
+main{max-width:var(--max-width);margin:1.25rem auto;padding:0 1rem}
+.recipe-grid{
+  display:grid;
+  gap:var(--gap);
+  grid-template-columns: repeat(1, 1fr);
+}
+@media(min-width:640px){ .recipe-grid{grid-template-columns:repeat(2,1fr)} }
+@media(min-width:900px){ .recipe-grid{grid-template-columns:repeat(3,1fr)} }
+@media(min-width:1200px){ .recipe-grid{grid-template-columns:repeat(4,1fr)} }
+
+.card{
+  background:var(--card);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  transition:transform .18s ease, box-shadow .18s ease;
+}
+.card:hover{ transform:translateY(-6px); box-shadow:0 12px 30px rgba(11,61,46,0.12) }
+.card .media{
+  height:160px;
+  background-size:cover;
+  background-position:center;
+  position:relative;
+}
+.card .meta{
+  padding:0.9rem;
+  display:flex;
+  flex-direction:column;
+  gap:.5rem;
+  flex:1;
+}
+.card h3{margin:0;font-size:1.05rem}
+.card .cat{font-size:.85rem;color:var(--muted)}
+.card .actions{display:flex;gap:.5rem;align-items:center;margin-top:auto}
+.btn{
+  padding:.5rem .7rem;border-radius:8px;border:none;cursor:pointer;font-weight:600;
+}
+.btn.view{background:var(--primary);color:#fff}
+.btn.save{background:transparent;border:1px solid #eee;color:var(--primary)}
+
+/* Empty state */
+.empty-state{ text-align:center;padding:2rem;color:var(--muted) }
+.hidden{display:none}
+
+/* Modal */
+.modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:60}
+.modal-backdrop{position:absolute;inset:0;background:rgba(0,0,0,0.45)}
+.modal-content{
+  position:relative;
+  width:min(980px,95%);
+  max-height:90vh;
+  overflow:auto;
+  background:linear-gradient(180deg, #fff, #fbfbfb);
+  border-radius:14px;
+  padding:1rem;
+  box-shadow:0 20px 60px rgba(0,0,0,0.25);
+  direction:rtl;
+}
+.modal-close{
+  position:absolute;left:1rem;top:1rem;background:transparent;border:none;font-size:1.1rem;cursor:pointer;
+}
+
+/* Modal body layout */
+.modal-body{
+  display:grid;
+  grid-template-columns: 1fr;
+  gap:1rem;
+}
+@media(min-width:900px){ .modal-body{grid-template-columns: 360px 1fr} }
+
+.modal-image{
+  border-radius:10px;
+  height:320px;
+  background-size:cover;
+  background-position:center;
+  box-shadow:var(--shadow);
+}
+.modal-info{padding:0.5rem}
+.meta-row{display:flex;gap:.5rem;flex-wrap:wrap;color:var(--muted);font-size:.95rem;margin-bottom:.5rem}
+.section-title{font-weight:700;margin:0.5rem 0;color:var(--primary)}
+.ingredients, .instructions{background:var(--card);padding:.75rem;border-radius:10px}
+.ingredients ul{margin:0;padding-inline-start:1.1rem}
+.instructions ol{margin:0;padding-inline-start:1.1rem}
+
+/* Offline banner */
+.offline-banner{
+  position:fixed;left:50%;transform:translateX(-50%);bottom:1rem;background:#ffefc2;color:#6b4b00;padding:.6rem 1rem;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,0.12);z-index:70
+}
+
+/* small helpers */
+.kv{font-weight:700;color:var(--muted);margin-left:.5rem}

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>وصفات رمضان — PWA</title>
+
+  <!-- PWA manifest -->
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#0b3d2e" />
+
+  <!-- Icons for Apple -->
+  <link rel="apple-touch-icon" href="./images/icon-192.png" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="./styles.css" />
+
+  <!-- SEO -->
+  <meta name="description" content="مجموعة وصفات رمضانية قابلة للتثبيت والعمل دون اتصال." />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <div class="crescent">🌙</div>
+        <h1>وصفات رمضان</h1>
+      </div>
+
+      <div class="controls">
+        <input id="searchInput" type="search" placeholder="ابحث عن وصفة..." aria-label="بحث" />
+        <div id="categories" class="categories" role="tablist" aria-label="فئات الوصفات"></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="grid" class="recipe-grid" aria-live="polite">
+      <!-- Recipe cards injected here by script.js -->
+    </section>
+
+    <div id="emptyState" class="empty-state hidden">
+      <p>لا توجد وصفات مطابقة. جرّب كلمة أخرى.</p>
+    </div>
+  </main>
+
+  <!-- Modal for recipe details -->
+  <div id="recipeModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-content" role="document">
+      <button id="closeModal" class="modal-close" aria-label="إغلاق">✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Offline notice -->
+  <div id="offlineBanner" class="offline-banner hidden">أنت الآن غير متصل. بعض المحتوى قد لا يكون متاحاً.</div>
+
+  <!-- Scripts -->
+  <script src="./script.js" defer></script>
+
+  <!-- Register service worker -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(err => {
+          console.warn('Service worker registration failed:', err);
+        });
+      });
+    }
+  </script>
+</body>
+</html>
